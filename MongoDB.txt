@@ -1,0 +1,145 @@
+MongoDB
+
+-It's a NoSQL database 
+
+ -Means it stores data in a non-relational, flexible format instead of traditional tables and rows like in SQL databases (e.g., MySQL or PostgreSQL).
+ 
+ -It stores in following manner :- Server 
+                                       - Databases
+									        -Collections 
+											     -Documents
+												     -Field (dicitories type key-data)
+
+| Concept        | Description                                 | Example                                                          |
+| -------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+|   Database     | A container for collections                 | `student_db`                                                     |
+|   Collection   | Similar to a table in SQL                   | `students`                                                       |
+|   Document     | Similar to a row/record, but in JSON format | `{ "name": "Yashwant", "age": 21, "skills": ["Python", "SQL"] }` |
+|   Field        | A key-value pair inside a document          | `"name": "Yashwant"`                                             |
+
+SETUP -
+
+- Download mongodb server, shell and compass 
+
+- Then connect to you envirnoment to connect with yout localhost.
+
+- By this way, the mongodb run on localserver or your px.
+
+Database and collections Quries-
+
+1)Create a database - use sample (create and open if exist)
+
+2)Show database - show dbs 
+
+3)Create collections - db.createcollection("Demo")
+
+4)Drop a database - db.dropdatabase()
+
+5)Drop a collections - db.demo.drop()
+
+Basics Quries-
+
+Insert -
+
+1)Insert one data - db.demo.insertone({name:"abc"})
+  Ex - db.demo.insertOne({name:"abc",id:123,age:22})
+
+2)Insert Many data- db.demo.insertMany( [ {name:"abc"},{name:"bcd"}]) 
+
+Find-
+
+1)Print document or data - db.demo.find()	
+
+2)Finding a name - db.demo.find({name;"abc"}) 
+
+3)Finding a person using his id - db.demo.find({id:203})
+
+4)Finding with multiple conditions-  db.demo.find( {name:abc} , {id:203} )
+
+5)Printing except the data - db.demo.find({name:{$ne:"abc"}})
+
+Sorting - 
+
+Data - (abc,5),(cde,7)(bcd,6)
+
+1)Sorting in ascending order of words- db.demo.find().sort({name:1})
+  - (abc,5),(bcd,6)(cde,7)
+
+2)Sorting in descending order of words- db.demo.find().sort({name:-1})
+  - (cde,7),(bcd,6)(abc,5)
+  
+3)Sorting by ascending values - db.demo.find().sort({id:1})
+  - (abc,5),(bcd,6)(cde,7)
+
+4)Sorting in descending values - db.demo.find().sort({id:-1})
+  - (cde,7),(bcd,6)(abc,5)
+  
+Limit - Used to print limit no of data in an collections.Usecases are to finf maximum and minimum with sort
+
+1)Print one document - db.demo.find().limit(1) 
+
+2)Maximum values - db.demo.find().sort({id:1}).limit(1)
+
+3)Minimum values - db.demo.find().sort({id:-1}).limit(1)
+
+Update -  db.demo.updateone({name:"abc"},{$set:{"xyz"}})
+
+Delete - db.demo.deleteone({name:"abc"})
+       
+	   - db.demo.deleteMany({id:true}) 
+	   
+Comparison Operators:-
+
+1)Finding multiple data - db.demo.find({name:{$in:"abc","cde"}})
+
+2)Excepted the data - db.demo.find({name:{$ne/nin:"abc"}})
+
+3)Less than - db.demo.find({age:{$lt:20}})
+
+4)Less than or equal - db.demo.find({age:{$lte:20}})
+
+5)Greater than - db.demo.find({age:{$gt:20}})
+
+6)Greater than or equal - db.demo.find({age:{$gte:20}})
+
+7)Range or between operater - db.demo.find({age:{$gt:20 , $lt:25}}) 
+
+Logical Operators :-
+
+1)AND - Both the statements should be true .
+      
+	  - Syntax - db.demo.find({$and: [ {statement1},{statement2} ] )
+	  
+	  - Ex - db.demo.find({$and:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+	  
+	  - Print data who's age is greater than 20 and salary less then 20000 .
+	  
+2)OR  - Atleast one statement should be true .
+
+      - Syntax - db.demo.find({$or: [ {statement1},{statement2} ] )
+	  
+	  - Ex - db.demo.find({$or:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+	  
+	  -Print data if any of the statement of age or salary omes true .
+
+3)NOT - Both the statement should be false . Opposite of AND opertors
+
+      - Syntax - db.demo.find({$nor: [ {statement1},{statement2} ] )
+	  
+	  - Ex - db.demo.find({$nor:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+
+      - Print the data if both statement becomes false .
+	  
+4)XOR - Except coditions, Useful when handling with null values .
+
+      - Syntax - db.demo.find({$xor: {statement1} )
+	  
+	  - Ex - db.demo.find({$xor {age:{$gt:20}}}) 
+	  
+Indexing - Indexing a data that is frequency used and call by it.
+
+         - Drawback is take more memory and diffcult to delete,update as it update and take memory for every changes .
+
+- Create a index -db.demo.createIndex({name:1})
+
+- All indexing - db.demo.getIndexes()

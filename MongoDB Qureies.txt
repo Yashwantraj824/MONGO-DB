@@ -1,0 +1,257 @@
+Qureies -
+
+-use sample
+switched to db sample
+
+-show collections
+Demo
+
+-db.createCollection("delete")
+{ ok: 1 }
+
+-show collections
+delete
+Demo
+
+-db.delete.drop()
+true
+
+-show collections
+Demo
+
+-db.demo.insertOne({name:"abc",id:123,age:22})
+ok:1
+
+-db.demo.find()
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+}
+
+-db.demo.insertMany([{name:"bcd",id:234,age:23},{name:"cde",id:345,age:24}])
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+
+-db.demo.find().sort({id:1})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+
+-db.demo.find().sort({id:-1})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+}
+
+-db.demo.find().sort({id:1}).limit(1)
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+}
+
+-db.demo.find().sort({id:-1}).limit(1)
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+
+-db.demo.updateone({name:"abc"},{$set:{"xyz"}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'xyz',
+  id: 123,
+  age: 22
+}
+
+-db.demo.deleteone({name:"abc"})
+{ok:1}
+
+-db.demo.find({name:"abc"})
+Syntax error - Not found
+
+-db.demo.deleteMany({id:true}) 
+deleting item the satisy the conditions 
+
+-db.demo.find({id:true})
+Syntax error - Not found
+
+-db.demo.find({name:{$ne:"abc"}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+
+-db.demo.find({age:{$lt:24}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+
+-db.demo.find({age:{$lte:20}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 18
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 20
+}
+
+-db.demo.find({age:{$gt:20}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+
+-db.demo.find({name:{$gte:23}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+
+-db.demo.find({age:{$gte:20 ,$lt:24}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 234,
+  age: 23
+}
+
+-db.demo.find({name:{$in:"abc","cde"}})
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24
+}
+
+- db.demo.find({$and:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22
+  salary:15000
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'cde',
+  id: 345,
+  age: 24,
+  salary:19000
+}
+
+-db.demo.find({$or:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'abc',
+  id: 123,
+  age: 22,
+  salary:15000
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'bcd',
+  id: 345,
+  age: 24
+  salary:25000
+}
+
+-db.demo.find({$nor:[ {age:{$gt:20}}, {salary:{$lt:20000}} ]}) 
+
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'def',
+  id: 123,
+  age: 18,
+  salary:35000
+}
+{
+  id: ObjectId('68fa296de0048db1f023e072'),
+  name: 'efg',
+  id: 345,
+  age: 19,
+  salary:25000
+}
